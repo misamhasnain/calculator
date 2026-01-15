@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Calculator</title>
+
+<style>
+body{
+    display:flex;
+    justify-content:center;
+    font-family:Arial;
+    background:#f4f4f4;
+}
+
+.calculator{
+    width:280px;
+    background:#222;
+    padding:15px;
+    border-radius:15px;
+}
+
+.screen{
+    background:black;
+    color:white;
+    font-size:26px;
+    padding:10px;
+    height:50px;
+    text-align:right;
+    border-radius:10px;
+}
+
+.history{
+    background:#111;
+    color:#aaa;
+    font-size:14px;
+    height:80px;
+    overflow-y:auto;
+    margin-bottom:10px;
+    padding:5px;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:8px;
+}
+
+button{
+    height:45px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.number{ background:#333; color:white; }
+.operator{ background:#ff9500; color:white; }
+.control{ background:#555; color:white; }
+.equal{ background:#0a84ff; color:white; grid-column: span 2; }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <div class="history" id="history"></div>
+    <div class="screen" id="screen"></div>
+
+    <div class="buttons">
+        <button class="control" onclick="editScreen('C')">C</button>
+        
+        <button class="control" onclick="editScreen('del')">DEL</button>
+        
+        <button class="operator" onclick="editScreen('/')">÷</button>
+        <button class="operator" onclick="editScreen('*')">×</button>
+
+        <button class="number" onclick="editScreen('7')">7</button>
+        <button class="number" onclick="editScreen('8')">8</button>
+        <button class="number" onclick="editScreen('9')">9</button>
+        <button class="operator" onclick="editScreen('-')">−</button>
+
+        <button class="number" onclick="editScreen('4')">4</button>
+        <button class="number" onclick="editScreen('5')">5</button>
+        <button class="number" onclick="editScreen('6')">6</button>
+        <button class="operator" onclick="editScreen('+')">+</button>
+
+        <button class="number" onclick="editScreen('1')">1</button>
+        <button class="number" onclick="editScreen('2')">2</button>
+        <button class="number" onclick="editScreen('3')">3</button>
+        
+        <button class="equal" onclick="calculate()">=</button>
+
+        <button class="number" onclick="editScreen('0')">0</button>
+        <button class="number" onclick="editScreen('.')">.</button>
+    </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
